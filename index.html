@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Грамоты чата — кто в вашем чате главный болтун</title>
+<meta name="description" content="Загрузи экспорт чата WhatsApp или Telegram и раздай друзьям грамоты: главный болтун, отвечает когда захочет, ночной житель. Переписка не покидает телефон.">
+<meta property="og:title" content="Грамоты чата">
+<meta property="og:description" content="Кто в вашем чате главный болтун, а кто отвечает через 4 часа? Узнай за минуту.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gramoty-chata.vercel.app/">
+<meta property="og:image" content="https://gramoty-chata.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gramoty-chata.vercel.app/og.png">
+<meta name="theme-color" content="#a8141f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Marck+Script&family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main id="home" class="screen">
+  <header class="hero">
+    <h1>Кто в вашем чате главный болтун?</h1>
+    <p class="lead">Загрузи переписку из WhatsApp или Telegram, и каждый в чате получит грамоту: кто отвечает быстрее всех, кто через 4 часа, а кто пишет в три ночи.</p>
+  </header>
+
+  <figure class="sample" aria-hidden="true">
+    <img src="sample.png" alt="" width="1080" height="1520">
+  </figure>
+
+  <section class="upload">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".txt,.zip,.json,text/plain,application/zip,application/json">
+      <span class="drop-title">Загрузить чат</span>
+      <span class="drop-sub">txt или zip из WhatsApp, json из Telegram</span>
+    </label>
+    <p class="safe">Переписка читается прямо на твоём телефоне и никуда не отправляется. Сайт не показывает текст сообщений, только цифры.</p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="picker" id="picker" hidden>
+      <p>В архиве несколько чатов. Выбери один:</p>
+      <div id="pickerList"></div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2>Как достать чат</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="wa">WhatsApp</button>
+      <button role="tab" aria-selected="false" data-tab="tg">Telegram</button>
+    </div>
+    <ol data-pane="wa">
+      <li>Открой чат и нажми на его <b>название</b> сверху. На Android: <b>⋮ → Ещё</b>.</li>
+      <li>Нажми <b>Экспорт чата</b> и выбери <b>Без медиафайлов</b>.</li>
+      <li>Сохрани файл в <b>Файлы</b> или отправь себе.</li>
+      <li>Вернись сюда и нажми <b>Загрузить чат</b>. Распаковывать zip не нужно.</li>
+    </ol>
+    <ol data-pane="tg" hidden>
+      <li>Нужен <b>Telegram Desktop</b> на компьютере: в телефоне экспорта нет.</li>
+      <li>Открой чат, нажми <b>⋮ → Экспорт истории чата</b>.</li>
+      <li>Сними галочки с фото и видео, внизу выбери формат <b>JSON</b>.</li>
+      <li>Загрузи сюда файл <b>result.json</b>.</li>
+    </ol>
+  </section>
+
+  <footer class="foot">Сделал <a href="https://skywhyperfect.vercel.app/#tools">@skywhyperfect</a>, другие мои утилиты там же</footer>
+</main>
+
+<div id="story" class="story" hidden>
+  <div class="bars" id="bars"></div>
+  <button class="close" id="skip" aria-label="Пропустить и открыть доску почёта">Все грамоты</button>
+  <div class="slides" id="slides"></div>
+</div>
+
+<main id="result" class="screen" hidden>
+  <h2 class="board-title">Доска почёта</h2>
+  <p class="board-sub" id="boardSub"></p>
+  <ul class="board" id="board"></ul>
+  <div class="actions">
+    <button class="btn primary" id="share">Поделиться доской почёта</button>
+    <button class="btn" id="save">Скачать картинку</button>
+    <button class="btn" id="replay">Смотреть грамоты заново</button>
+    <button class="btn ghost" id="again">Загрузить другой чат</button>
+  </div>
+</main>
+
+<script src="vendor/fflate.min.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
